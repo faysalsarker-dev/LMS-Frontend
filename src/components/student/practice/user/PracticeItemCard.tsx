@@ -17,6 +17,16 @@ export const PracticeItemCard = ({
   onPlay,
   index,
 }: PracticeItemCardProps) => {
+  const contentWordCount = item.content.trim().split(/\s+/).filter(Boolean).length;
+  const contentSizeClass =
+    contentWordCount <= 1
+      ? "text-4xl sm:text-5xl lg:text-6xl"
+      : contentWordCount === 2
+        ? "text-3xl sm:text-4xl lg:text-5xl"
+        : contentWordCount === 3
+          ? "text-2xl sm:text-3xl lg:text-4xl"
+          : "text-xl sm:text-2xl lg:text-3xl";
+
   return (
     <motion.button
       type="button"
@@ -56,7 +66,8 @@ export const PracticeItemCard = ({
       <div className="relative flex min-h-0 flex-1 items-center justify-center">
         <span
           className={cn(
-            "break-words text-4xl font-bold leading-none tracking-tight transition-colors duration-300 sm:text-5xl lg:text-6xl",
+            "break-words font-bold leading-none tracking-tight transition-colors duration-300",
+            contentSizeClass,
             isPlaying
               ? "text-primary"
               : "text-foreground group-hover:text-primary"
